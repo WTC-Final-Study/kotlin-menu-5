@@ -15,6 +15,9 @@ class CategoryServiceTest {
     @Test
     fun `중복된 카테고리는 최대 2개까지 등록된다`() {
         CategoryService.setCategorySchedule()
+        CategoryService.getCategorySchedule().forEach { it ->
+            println(it.name)
+        }
         val group = CategoryService.getCategorySchedule().groupingBy { it.name }.eachCount()
         group.values.forEach { count ->
             assertTrue(count <= 2)

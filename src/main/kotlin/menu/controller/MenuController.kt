@@ -8,6 +8,7 @@ import menu.service.CoachService
 import menu.service.MenuService
 import menu.validator.InputValidator
 import menu.view.InputView
+import menu.view.OutputView
 
 class MenuController {
     fun run() {
@@ -16,6 +17,7 @@ class MenuController {
         CoachService.addCoach(coaches)
         setNoMenu()
         setMenu()
+        OutputView.result(CategoryService.getCategorySchedule())
     }
 
     private fun inputCoaches(): String {

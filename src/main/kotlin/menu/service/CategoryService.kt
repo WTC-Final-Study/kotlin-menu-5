@@ -14,28 +14,29 @@ object CategoryService {
 
     fun initCategorySchedule(){
         categorySchedule = mutableListOf<Category>()
+        setCategorySchedule()
     }
 
     fun setCategorySchedule() {
         val weekCategory = mutableListOf<Category>()
         repeat(5) {
-            weekCategory.add(pickCategory())
+            weekCategory.add(pickCategory(weekCategory))
         }
         categorySchedule = weekCategory
     }
 
-    private fun pickCategory(): Category {
+    private fun pickCategory(weekCategory: MutableList<Category>): Category {
         while (true) {
             try {
                 val category = Category.from(Randoms.pickNumberInRange(1, 5))
-                require(checkCategoryCount(category) <= 1)
+                require(checkCategoryCount(category, weekCategory) <= 1)
                 return category
             } catch (e: Exception) {
             }
         }
     }
 
-    private fun checkCategoryCount(category: Category): Int {
-        return categorySchedule.filter { it.name == category.name }.count()
+    private fun checkCategoryCount(category: Category, weekCategory: MutableList<Category>): Int {
+        return weekCategory.filter { it.name == category.name }.count()
     }
 }
