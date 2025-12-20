@@ -3,7 +3,7 @@ package menu.service
 import menu.model.Category
 import menu.model.MenuList
 
-class MenuService {
+object MenuService {
 
     private lateinit var menus: Map<Category, List<String>>
 

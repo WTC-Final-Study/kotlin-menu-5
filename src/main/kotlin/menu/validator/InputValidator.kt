@@ -14,4 +14,9 @@ object InputValidator {
             require(coach.length in 2..4) { ErrorMessage.COACH_NICKNAME.toString() }
         }
     }
+
+    fun validateNoMenu(noMenus: String) {
+        val noMenuSplit = noMenus.split(",").map { it.trim() }
+        require(noMenuSplit.size <= 2) { ErrorMessage.MENU_MAX.toString() }
+    }
 }
