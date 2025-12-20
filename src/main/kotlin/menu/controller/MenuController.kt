@@ -11,15 +11,16 @@ import menu.view.InputView
 class MenuController {
     fun run() {
         println(OutputMessage.START.toString())
-        val coaches = inputCoachList()
+        val coaches = inputCoaches()
+        CoachService.addCoach(coaches)
     }
 
-    private fun inputCoachList(): MutableMap<String, List<String>> {
+    private fun inputCoaches(): String {
         while (true) {
             try {
                 val coaches = InputView.input(InputMessage.COACH.toString())
                 InputValidator.validateCoach(coaches)
-                return setNoMenu(coaches)
+                return coaches
             } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
@@ -48,5 +49,4 @@ class MenuController {
         }
     }
 
-    private fun setNoMenuPerCoach(coachName: String, )
 }
