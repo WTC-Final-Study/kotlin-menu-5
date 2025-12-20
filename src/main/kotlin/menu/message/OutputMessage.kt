@@ -1,0 +1,11 @@
+package menu.message
+
+enum class OutputMessage(val text: String) {
+    START("점심 메뉴 추천을 시작합니다.\n"),
+    RESULT_TITLE("메뉴 추천 결과입니다."),
+    RESULT_WEEKDAY("[ 구분 | 월요일 | 화요일 | 수요일 | 목요일 | 금요일 ]");
+
+    override fun toString(): String {
+        return text
+    }
+}
