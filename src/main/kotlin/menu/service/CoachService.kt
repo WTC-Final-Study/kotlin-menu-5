@@ -4,20 +4,22 @@ import menu.model.Coach
 
 object CoachService {
 
-    private lateinit var coaches: MutableMap<String, MutableList<String>>
+    private lateinit var coaches: MutableList<Coach>
 
     init {
         initCoaches()
     }
 
+    fun getCoaches() = coaches
+
     private fun initCoaches() {
-        coaches = mutableMapOf()
+        coaches = mutableListOf()
     }
 
     fun addCoach(inputCoaches: String) {
         inputCoaches.split(",").map { it.trim() }
             .forEach { name ->
-                coaches[name] = mutableListOf()
+                coaches.add(Coach(name = name))
             }
     }
 
@@ -28,5 +30,11 @@ object CoachService {
                 result[coach] = listOf()
             }
         return result
+    }
+
+    fun setNoMenuPerCoach(coach: Coach, noMenus: String) {
+        val parseNoMenus = if (noMenus.isEmpty()) emptyList()
+        else noMenus.split(",").map { it.trim() }
+        coach.noMenu = parseNoMenus
     }
 }

@@ -2,5 +2,5 @@ package menu.model
 
 data class Coach(
     val name: String,
-    val noMenu: List<String> = listOf()
+    var noMenu: List<String> = listOf()
 )

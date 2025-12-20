@@ -13,6 +13,7 @@ class MenuController {
         println(OutputMessage.START.toString())
         val coaches = inputCoaches()
         CoachService.addCoach(coaches)
+        setNoMenu()
     }
 
     private fun inputCoaches(): String {
@@ -27,26 +28,22 @@ class MenuController {
         }
     }
 
-    private fun setNoMenu(coaches: String): MutableMap<String, List<String>> {
-        val parseCoach = CoachService.parseCoach(coaches)
-        val allMenus = MenuService.getAllMenus()
-        coaches.split(',').map { it.trim() }
-            .forEach { coach ->
-                val inputNoMenu = inputNoMenu(coach, allMenus)
-            }
-        return parseCoach
+    private fun setNoMenu() {
+        CoachService.getCoaches().forEach { coach ->
+            val noMenu = inputNoMenu(coach.name)
+            CoachService.setNoMenuPerCoach(coach, noMenu)
+        }
     }
 
-    private fun inputNoMenu(coachName: String, menus: List<String>): String {
+    private fun inputNoMenu(name: String): String {
         while (true) {
             try{
-                val inputNoMenu = InputView.noMenuInput(coachName)
-                InputValidator.validateNoMenu(inputNoMenu, menus)
-                return inputNoMenu.ifEmpty { "" }
+                val input = InputView.noMenuInput(name.trim())
+                InputValidator.validateNoMenu(input, MenuService.getAllMenus())
+                return input
             }catch (e: IllegalArgumentException) {
                 println(e.message)
             }
         }
     }
-
 }
