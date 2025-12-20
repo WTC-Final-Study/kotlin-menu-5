@@ -1,6 +1,7 @@
 package menu.validator
 
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
 
 class InputValidatorTest {
@@ -34,6 +35,22 @@ class InputValidatorTest {
         assertThrows<IllegalArgumentException> {
             val input = "나나,나나,다다,라라,마마"
             InputValidator.validateCoach(input)
+        }
+    }
+
+    @Test
+    fun `못 먹는 메뉴가 입력되지 않으면 예외가 발생하지 않는다`() {
+        assertDoesNotThrow {
+            val input = ""
+            InputValidator.validateNoMenu(input)
+        }
+    }
+
+    @Test
+    fun `못 먹는 메뉴가 3개 이상이면 예외가 발생한다`() {
+        assertThrows<IllegalArgumentException> {
+            val input = "쌈밥,김치찌,미소시루"
+            InputValidator.validateNoMenu(input)
         }
     }
 }
