@@ -2,7 +2,6 @@ package menu.service
 
 import camp.nextstep.edu.missionutils.Randoms
 import menu.model.Category
-import org.junit.jupiter.api.function.Executable
 
 object CategoryService {
     private lateinit var categorySchedule: MutableList<Category>

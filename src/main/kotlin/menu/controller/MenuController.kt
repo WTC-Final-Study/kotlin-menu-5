@@ -3,6 +3,7 @@ package menu.controller
 import menu.message.InputMessage
 import menu.message.OutputMessage
 import menu.model.Coach
+import menu.service.CategoryService
 import menu.service.CoachService
 import menu.service.MenuService
 import menu.validator.InputValidator
@@ -14,6 +15,7 @@ class MenuController {
         val coaches = inputCoaches()
         CoachService.addCoach(coaches)
         setNoMenu()
+        setMenu()
     }
 
     private fun inputCoaches(): String {
@@ -43,6 +45,27 @@ class MenuController {
                 return input
             }catch (e: IllegalArgumentException) {
                 println(e.message)
+            }
+        }
+    }
+
+    private fun setMenu() {
+        CoachService.getCoaches().forEach { coach ->
+            setMenuPerCoach(coach)
+        }
+    }
+
+    private fun setMenuPerCoach(coach: Coach) {
+        val noMenu = coach.noMenu
+        CategoryService.getCategorySchedule().forEach { category ->
+            val menus = MenuService.getMenuInCategory(category)
+            val filterMenus = MenuService.filterMenu(menus, noMenu)
+            while(true) {
+                val randomMenu = MenuService.generateMenuSchedule(filterMenus)
+                if(!CoachService.isDuplicateMenu(coach ,randomMenu)) {
+                    CoachService.addMenuInCoach(coach, randomMenu)
+                    break
+                }
             }
         }
     }
