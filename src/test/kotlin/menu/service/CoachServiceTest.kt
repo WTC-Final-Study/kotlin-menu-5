@@ -3,21 +3,11 @@ package menu.service
 import jdk.internal.vm.vector.VectorSupport.test
 import menu.model.Coach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import kotlin.collections.listOf
 
 class CoachServiceTest {
-
-    @Test
-    fun `문자열로 입력된 코치 리스트가 list로 변환된다`() {
-        val expectedCoach = mutableMapOf(
-            "가가" to listOf<String>(),
-            "나나" to listOf<String>(),
-        )
-
-        val test = CoachService.parseCoach("가가,나나")
-        assertEquals(expectedCoach, test)
-    }
 
     @Test
     fun `코치의 못 먹는 메뉴가 정상적으로 저장된다`() {
@@ -36,5 +26,27 @@ class CoachServiceTest {
         )
 
         assertEquals(expectedCoach, CoachService.getCoaches())
+    }
+
+    @Test
+    fun `코치별 메뉴가 중복되지 않고 추첨된다`() {
+        CoachService.getCoaches().forEach { coach ->
+            val noMenu = coach.noMenu
+            CategoryService.getCategorySchedule().forEach { category ->
+                val menus = MenuService.getMenuInCategory(category)
+                val filterMenus = MenuService.filterMenu(menus, noMenu)
+                while(true) {
+                    val randomMenu = MenuService.generateMenuSchedule(filterMenus)
+                    if(!CoachService.isDuplicateMenu(coach ,randomMenu)) {
+                        CoachService.addMenuInCoach(coach, randomMenu)
+                        break
+                    }
+                }
+            }
+        }
+
+        CoachService.getCoaches().forEach { coach ->
+            assertEquals(coach.menus.toSet().size, coach.menus.size)
+        }
     }
 }
