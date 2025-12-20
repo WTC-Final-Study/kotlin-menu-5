@@ -2,6 +2,7 @@ package menu.view
 
 import menu.message.OutputMessage
 import menu.model.Category
+import menu.model.Coach
 
 object OutputView {
 
@@ -13,7 +14,7 @@ object OutputView {
 
     private fun printCategory(category: List<Category>): String {
         val result = StringBuilder()
-        result.append("[ 구분 ")
+        result.append("[ 카테고리 ")
         category.forEach {
             val translateCategory = translateCategory(it)
             result.append("| $translateCategory ")
@@ -30,5 +31,16 @@ object OutputView {
             Category.ASIAN -> "아시안"
             Category.ITALIA -> "양식"
         }
+    }
+
+    fun menuPerCoach(coaches: List<Coach>) {
+        val line = StringBuilder()
+        coaches.forEach { coach ->
+            line.append("[ ${coach.name} | ")
+            val menus = coach.menus.joinToString(" | ")
+            line.append(menus)
+            line.append("]\n")
+        }
+        println(line.toString())
     }
 }

@@ -18,6 +18,7 @@ class MenuController {
         setNoMenu()
         setMenu()
         OutputView.result(CategoryService.getCategorySchedule())
+        OutputView.menuPerCoach(CoachService.getCoaches())
     }
 
     private fun inputCoaches(): String {
