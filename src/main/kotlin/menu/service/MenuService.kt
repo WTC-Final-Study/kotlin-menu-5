@@ -25,4 +25,8 @@ object MenuService {
             Category.ITALIA to italy
         )
     }
+
+    fun getAllMenus(): List<String> {
+        return menus.values.flatten()
+    }
 }

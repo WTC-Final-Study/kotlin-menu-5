@@ -28,17 +28,25 @@ class MenuController {
 
     private fun setNoMenu(coaches: String): MutableMap<String, List<String>> {
         val parseCoach = CoachService.parseCoach(coaches)
+        val allMenus = MenuService.getAllMenus()
         coaches.split(',').map { it.trim() }
             .forEach { coach ->
-                while (true) {
-                    try{
-                        val noMenu = InputView.noMenuInput(coach)
-                        InputValidator.validateNoMenu(noMenu)
-                    } catch (e: IllegalArgumentException) {
-                        println(e.message)
-                    }
-                }
+                val inputNoMenu = inputNoMenu(coach, allMenus)
             }
         return parseCoach
     }
+
+    private fun inputNoMenu(coachName: String, menus: List<String>): String {
+        while (true) {
+            try{
+                val inputNoMenu = InputView.noMenuInput(coachName)
+                InputValidator.validateNoMenu(inputNoMenu, menus)
+                return inputNoMenu.ifEmpty { "" }
+            }catch (e: IllegalArgumentException) {
+                println(e.message)
+            }
+        }
+    }
+
+    private fun setNoMenuPerCoach(coachName: String, )
 }

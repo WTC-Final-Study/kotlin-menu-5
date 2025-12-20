@@ -15,8 +15,12 @@ object InputValidator {
         }
     }
 
-    fun validateNoMenu(noMenus: String) {
+    fun validateNoMenu(noMenus: String, allMenus: List<String>) {
+        if (noMenus.isEmpty()) return
         val noMenuSplit = noMenus.split(",").map { it.trim() }
         require(noMenuSplit.size <= 2) { ErrorMessage.MENU_MAX.toString() }
+        noMenuSplit.map { noMenu ->
+            require(allMenus.contains(noMenu)) { ErrorMessage.MENU_NOT_EXIST.toString() }
+        }
     }
 }
