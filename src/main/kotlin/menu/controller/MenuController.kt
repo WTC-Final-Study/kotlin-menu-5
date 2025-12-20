@@ -33,7 +33,7 @@ class MenuController {
                 while (true) {
                     try{
                         val noMenu = InputView.noMenuInput(coach)
-
+                        InputValidator.validateNoMenu(noMenu)
                     } catch (e: IllegalArgumentException) {
                         println(e.message)
                     }
