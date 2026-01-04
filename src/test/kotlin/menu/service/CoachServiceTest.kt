@@ -1,7 +1,5 @@
 package menu.service
 
-import menu.model.CoachInfo
-import menu.model.Menu
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 

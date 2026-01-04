@@ -1,5 +1,6 @@
 package menu.service
 
+import camp.nextstep.edu.missionutils.Randoms
 import menu.constant.Category
 
 object MenuService {
@@ -24,5 +25,21 @@ object MenuService {
             allMenus.addAll(menu.value)
         }
         return allMenus
+    }
+
+    fun setMenusByWeek(categories: List<Category>): List<String> {
+        val result = mutableListOf<String>()
+        categories.forEach { category ->
+            result.add(pickRandomMenu(result, menus[category]!!))
+        }
+        return result
+    }
+
+    private fun pickRandomMenu(result: List<String>, menus: List<String>): String {
+        while(true) {
+            val list = Randoms.shuffle(menus)
+            val pickedMenu = list.first()
+            if(!result.contains(pickedMenu)) return pickedMenu
+        }
     }
 }

@@ -17,6 +17,7 @@ class MenuController {
         OutputView.print(OutputMessage.START.toString())
         readCoaches()
         setBanMenus()
+        setMenus()
     }
 
     private fun initCategoryAndMenu() {
@@ -53,6 +54,15 @@ class MenuController {
             } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
+        }
+    }
+
+    private fun setMenus() {
+        val categories = CategoryGenerator.categories
+        val coaches = CoachService.getAllCoaches()
+        coaches.forEach { coach ->
+            val menuByWeek = MenuService.setMenusByWeek(categories)
+            CoachService.setMenuByWeek(coach.key, menuByWeek)
         }
     }
 }

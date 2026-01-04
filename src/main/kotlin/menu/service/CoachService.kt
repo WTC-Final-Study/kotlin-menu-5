@@ -20,4 +20,8 @@ object CoachService {
             coaches[name]!!.banMenu.addAll(banMenus)
         }
     }
+
+    fun setMenuByWeek(name: String, menus: List<String>) {
+        coaches[name]!!.menus.addAll(menus)
+    }
 }
