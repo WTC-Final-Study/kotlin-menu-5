@@ -1,5 +1,7 @@
 package menu.domain.model
 
+import camp.nextstep.edu.missionutils.Randoms
+
 class Menu {
     private val menus: Map<Category, List<String>> = mapOf(
         Category.JAPANESE to "규동, 우동, 미소시루, 스시, 가츠동, 오니기리, 하이라이스, 라멘, 오코노미야끼".split(",").map { it.trim() },
@@ -17,6 +19,11 @@ class Menu {
     }
 
     fun getRandomCategory(): Category {
+        val number = Randoms.pickNumberInRange(1, 5)
+        return Category.from(number)
+    }
 
+    fun getRandomMenu(category: Category): String {
+        return Randoms.shuffle(menus[category]!!)[0]
     }
 }

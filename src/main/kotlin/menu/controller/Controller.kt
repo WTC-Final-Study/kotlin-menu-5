@@ -14,6 +14,10 @@ class Controller {
         recommendationService = RecommendationService()
 
         val excludedFoodByCoaches = getExcludedFoodByCoaches(coaches)
+
+        val result = recommendationService.getRecommendation(excludedFoodByCoaches)
+        OutputView.displayResult(result)
+        OutputView.displayEnd()
     }
 
 
