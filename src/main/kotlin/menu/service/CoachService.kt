@@ -11,4 +11,6 @@ object CoachService {
             coaches.add(Coach(coach))
         }
     }
+
+    fun getAllCoaches() = coaches
 }

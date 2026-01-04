@@ -14,6 +14,7 @@ class MenuController {
     fun run() {
         OutputView.print(OutputMessage.START.toString())
         readCoaches()
+        setBanMenus()
     }
 
     private fun readCoaches() {
@@ -23,6 +24,23 @@ class MenuController {
                 InputValidator.validateCoaches(inputCoaches)
                 return CoachService.initCoaches(inputCoaches)
             } catch (e: Exception) {
+                println(e.message)
+            }
+        }
+    }
+
+    private fun setBanMenus() {
+        val coaches = CoachService.getAllCoaches()
+        coaches.forEach { coach ->
+            setBanMenuPerCoach(coach)
+        }
+    }
+
+    private fun setBanMenuPerCoach(coach: Coach) {
+        while (true) {
+            try {
+                val banMenus = InputView.input(InputMessage.BAN_MENU.toString().format(coach.name))
+            } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
         }
