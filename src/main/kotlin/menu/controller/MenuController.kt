@@ -3,6 +3,7 @@ package menu.controller
 import menu.constant.message.InputMessage
 import menu.constant.message.OutputMessage
 import menu.model.Coach
+import menu.service.CategoryGenerator
 import menu.service.CoachService
 import menu.validator.InputValidator
 import menu.view.InputView
@@ -12,9 +13,14 @@ import java.lang.Exception
 class MenuController {
 
     fun run() {
+        initCategoryAndMenu()
         OutputView.print(OutputMessage.START.toString())
         readCoaches()
         setBanMenus()
+    }
+
+    private fun initCategoryAndMenu() {
+        CategoryGenerator.initCategory()
     }
 
     private fun readCoaches() {
@@ -40,7 +46,7 @@ class MenuController {
         while (true) {
             try {
                 val banMenus = InputView.input(InputMessage.BAN_MENU.toString().format(coach.name))
-            } catch (e: IllegalArgumentException) {
+                } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
         }
