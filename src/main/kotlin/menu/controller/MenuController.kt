@@ -5,6 +5,7 @@ import menu.constant.message.OutputMessage
 import menu.model.Coach
 import menu.service.CategoryGenerator
 import menu.service.CoachService
+import menu.service.MenuService
 import menu.validator.InputValidator
 import menu.view.InputView
 import menu.view.OutputView
@@ -21,6 +22,7 @@ class MenuController {
 
     private fun initCategoryAndMenu() {
         CategoryGenerator.initCategory()
+        MenuService.initMenus()
     }
 
     private fun readCoaches() {
