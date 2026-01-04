@@ -24,4 +24,7 @@ object OutputView {
 
     }
 
+    fun displayError(message: String) {
+        println(message)
+    }
 }
