@@ -15,4 +15,8 @@ class Menu {
         }
         return false
     }
+
+    fun getRandomCategory(): Category {
+
+    }
 }

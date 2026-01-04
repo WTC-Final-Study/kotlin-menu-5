@@ -14,4 +14,12 @@ object InputParser {
 
         return names
     }
+
+    fun parseMenu(input: String): List<String> {
+        if (input.isBlank()) return emptyList()
+        val menus = input.split(",").map { it.trim() }
+        require(menus.size in 0..2) { ErrorType.OUT_OF_RANGE_MENU }
+        require(menus.size == menus.distinct().size) { ErrorType.DUPLICATED_MENU }
+        return menus
+    }
 }
