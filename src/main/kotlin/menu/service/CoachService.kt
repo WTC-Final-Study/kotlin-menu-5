@@ -1,16 +1,23 @@
 package menu.service
 
-import menu.model.Coach
+import menu.model.CoachInfo
 
 object CoachService {
-    val coaches = mutableListOf<Coach>()
+    val coaches = mutableMapOf<String, CoachInfo>()
 
     fun initCoaches(inputCoaches: String) {
         val splitCoaches = inputCoaches.split(",").map { it.trim() }
         splitCoaches.forEach { coach ->
-            coaches.add(Coach(coach))
+            coaches[coach] = CoachInfo()
         }
     }
 
     fun getAllCoaches() = coaches
+
+    fun setBanMenus(name: String, menus: String) {
+        if (menus.isNotEmpty()) {
+            val banMenus = menus.split(",").map { it.trim() }
+            coaches[name]!!.banMenu.addAll(banMenus)
+        }
+    }
 }

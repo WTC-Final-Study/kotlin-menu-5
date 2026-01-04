@@ -2,7 +2,6 @@ package menu.controller
 
 import menu.constant.message.InputMessage
 import menu.constant.message.OutputMessage
-import menu.model.Coach
 import menu.service.CategoryGenerator
 import menu.service.CoachService
 import menu.service.MenuService
@@ -40,16 +39,17 @@ class MenuController {
     private fun setBanMenus() {
         val coaches = CoachService.getAllCoaches()
         coaches.forEach { coach ->
-            setBanMenuPerCoach(coach)
+            setBanMenuPerCoach(coach.key)
         }
     }
 
-    private fun setBanMenuPerCoach(coach: Coach) {
+    private fun setBanMenuPerCoach(name: String) {
         val menus = MenuService.getAllMenus()
         while (true) {
             try {
-                val banMenus = InputView.input(InputMessage.BAN_MENU.toString().format(coach.name))
+                val banMenus = InputView.input(InputMessage.BAN_MENU.toString().format(name))
                 InputValidator.validateBanMenus(banMenus, menus)
+                return CoachService.setBanMenus(name, banMenus)
             } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
