@@ -18,6 +18,7 @@ class MenuController {
         readCoaches()
         setBanMenus()
         setMenus()
+        printResult()
     }
 
     private fun initCategoryAndMenu() {
@@ -64,5 +65,12 @@ class MenuController {
             val menuByWeek = MenuService.setMenusByWeek(categories)
             CoachService.setMenuByWeek(coach.key, menuByWeek)
         }
+    }
+
+    private fun printResult() {
+        OutputView.print(OutputMessage.RESULT.toString())
+        OutputView.print(OutputMessage.WEEKDAY.toString())
+        OutputView.printCategory(CategoryGenerator.categories)
+        OutputView.printCoachResult(CoachService.getAllCoaches())
     }
 }
