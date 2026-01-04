@@ -45,10 +45,12 @@ class MenuController {
     }
 
     private fun setBanMenuPerCoach(coach: Coach) {
+        val menus = MenuService.getAllMenus()
         while (true) {
             try {
                 val banMenus = InputView.input(InputMessage.BAN_MENU.toString().format(coach.name))
-                } catch (e: IllegalArgumentException) {
+                InputValidator.validateBanMenus(banMenus, menus)
+            } catch (e: IllegalArgumentException) {
                 println(e.message)
             }
         }

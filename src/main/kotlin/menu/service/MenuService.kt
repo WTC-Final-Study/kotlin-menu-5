@@ -17,4 +17,12 @@ object MenuService {
         menus[Category.ASIA] = asiaMenus.split(",").map { it.trim() }
         menus[Category.ITALIA] = italyMenus.split(",").map { it.trim() }
     }
+
+    fun getAllMenus(): List<String> {
+        val allMenus = mutableListOf<String>()
+        menus.forEach { menu ->
+            allMenus.addAll(menu.value)
+        }
+        return allMenus
+    }
 }
