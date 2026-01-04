@@ -1,6 +1,6 @@
 package menu.controller
 
-import menu.message.OutputMessage
+import menu.constant.message.OutputMessage
 import menu.view.OutputView
 
 class MenuController {
